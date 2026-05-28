@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <span class="header-icon">⏰</span>
+            <span class="header-title">Focus Timer</span>
+        </div>
+
+        <div class="header-stats">
+            <div class="stat-badge points-badge">
+                <span class="stat-icon">💕</span>
+                <span id="total-points">0</span> pts
+            </div>
+
+            <div class="stat-badge streak-badge">
+                <span class="stat-icon">🔥</span>
+                <span id="streak-count">0</span>
+            </div>
+        </div>
+
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-tabs">
+        <button class="nav-tab active" data-tab="home">
+                <span class="tab-icon">🏠</span>
+                <span class="tab-label">Home</span>
+        </button>
+        <button class="nav-tab" data-tab="achievements">
+                <span class="tab-icon">📚</span>
+                <span class="tab-label">Achievements</span>
+        </button>
+        <button class="nav-tab" data-tab="shop">
+                <span class="tab-icon">💰</span>
+                <span class="tab-label">Shop</span>
+        </button>
+    </nav>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+
+        <!-- HOME TAB -->
+        <section id="tab-home" class="tab-content active">
+
+            <!-- Character -->
+            <div class="character-area">
+                <div id="character" class="character">
+                    <span class="character-icon"><img src="./icons/character1.png", width="200" height="200"></span>
+                </div>
+                <div class="character-level-bar">
+                    <div class="character-level-label">Lv. <span id="char-level">1</span></div>
+                    <div class="character-level-track">
+                        <div class="character-level-fill" id="char-level-fill" style="width: 0%"></div>
+                    </div>
+                    <div class="character-level-xp"><span id="char-xp">0</span> / <span id="char-xp-max">100</span> xp</div>
+                </div>
+            </div>
+
+
+            
+            <div class="timer-area">
+                <div class="timer">
+                    <span id="display">--:--</span>
+                    <input id="minutes" type="number" value="25" min="1" max="120" />
+                    <span class="minutes-text">Minutes</span>
+                </div>
+            </div>
+                <div class="startstop">
+                    <button id="startBtn">Start</button>
+                    <button id="stopBtn">Stop</button>
+                </div>
+        </section>
+
+        <!-- ACHIEVEMENTS TAB -->
+        <section id="tab-achievements" class="tab-content">
+            <div class="achievements-area">
+                <div id="achievements-list" class="achievements-list">
+                  <!-- Dynamically rendered by popup.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SHOP TAB -->
+<section id="tab-shop" class="tab-content">
+  <div class="shop-area">
+
+    <div class="shop-category-label">Backgrounds</div>
+    <div class="shop-grid" id="shop-backgrounds">
+
+        <div class="shop-item" data-id="bg_forest" data-cost="100" data-type="background">
+            <div class="shop-item-preview" style="background-image: url('./icons/forest.jpg')"></div>
+            <div class="shop-item-name">Forest</div>
+            <div class="shop-item-cost">💕 100</div>
+            <button class="shop-btn" id="btn-bg_forest">Buy</button>
+        </div>
+
+        <div class="shop-item" data-id="bg_night" data-cost="200" data-type="background">
+            <div class="shop-item-preview" style="background-image: url('./icons/nightsky.jpg')"></div>
+            <div class="shop-item-name">Night Sky</div>
+            <div class="shop-item-cost">💕 500</div>
+            <button class="shop-btn" id="btn-bg_night">Buy</button>
+        </div>
+
+        <div class="shop-item" data-id="bg_ocean" data-cost="300" data-type="background">
+            <div class="shop-item-preview" style="background-image: url('./icons/ocean.jpg')"></div>
+            <div class="shop-item-name">Ocean</div>
+            <div class="shop-item-cost">💕 1000</div>
+            <button class="shop-btn" id="btn-bg_ocean">Buy</button>
+        </div>
+
+    </div>
+
+    <div class="shop-category-label">Outfits</div>
+    <div class="shop-grid" id="shop-outfits">
+
+        <div class="shop-item" data-id="outfit_Kirby" data-cost="150" data-type="outfit">
+            <div class="shop-item-preview" style="background: #6c76ff;">
+                <img src="./icons/kirby.png" width="54" height="48">
+            </div>
+            <div class="shop-item-name">Kirby</div>
+            <div class="shop-item-cost">💕 2500</div>
+            <button class="shop-btn" id="btn-outfit_Kirby">Buy</button>
+        </div>
+
+        <div class="shop-item" data-id="outfit_eevee" data-cost="250" data-type="outfit">
+            <div class="shop-item-preview" style="background: #6c76ff;">
+                <img src="./icons/eevee.png" width="68" height="68">
+            </div>
+            <div class="shop-item-name">eevee</div>
+            <div class="shop-item-cost">💕 5000</div>
+            <button class="shop-btn" id="btn-outfit_eevee">Buy</button>
+        </div>
+
+    </div>
+  </div>
+</section>
+
+    </main>
+
+
+    <script src="popup.js"></script>
+  </body>
+</html>
